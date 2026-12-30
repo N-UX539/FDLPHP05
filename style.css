@@ -9,20 +9,23 @@
 }
 body {
   height: 100dvh;
-  font-family: "JetBrains Mono", monospace;
-
-  justify-content: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-inline: 8px;
+  padding: 16px;
 }
 /* root code ends */
 
 .num_form {
+  font-family: "JetBrains Mono", monospace;
+  height: 100%;
+  width: 100%;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.num_form form {
   flex-direction: column;
   display: flex;
-  gap: 15px;
+  gap: 8px;
   max-width: 600px;
   width: 100%;
   letter-spacing: 0.09rem;
@@ -38,15 +41,94 @@ body {
 }
 .num_form button {
   border-radius: 50px;
-  height: 55px;
+  height: 60px;
   backdrop-filter: blur(15px);
   border: 1px solid rgba(0, 0, 0, 0.15);
   background-color: rgba(0, 0, 0, 0.03);
   color: #1a1a1a;
   font-size: 17px;
   font-weight: 700;
+  cursor: pointer;
 }
 .num_form button:hover {
   background-color: rgba(0, 0, 0, 0.05);
 }
 /* num_form code ends */
+
+/* Operation selector: styled to match the existing input and button. */
+.num_form select {
+  height: 65px;
+  line-height: 65px;
+  width: 100%;
+  padding: 0 25px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 50px;
+  background-color: rgba(0, 0, 0, 0.03);
+  color: #1a1a1a;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02rem;
+  cursor: pointer;
+  backdrop-filter: blur(15px);
+  appearance: none;
+}
+.num_form select:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+.num_form select:focus-visible {
+  border-color: rgba(0, 0, 0, 0.25);
+}
+.num_form select option {
+  color: #1a1a1a;
+  background: #fff;
+}
+
+/* Minimal result-page styling, keeping the same typography and colors. */
+.page-shell {
+  min-height: calc(100dvh - 32px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.result-card {
+  width: 100%;
+  max-width: 600px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.result-card .eyebrow {
+  margin-bottom: 8px;
+  color: rgba(26, 26, 26, 0.55);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.result-card h1 {
+  margin-bottom: 2px;
+  color: #1a1a1a;
+  font-size: 23px;
+  line-height: 1.35;
+}
+.intro {
+  margin-bottom: 16px;
+  color: rgba(26, 26, 26, 0.58);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.result-output {
+  margin: 16px 0;
+  line-height: 1.9;
+  overflow-x: auto;
+  font-weight: 600;
+}
+.result-output table {
+  border-collapse: collapse;
+  margin: 10px 0;
+}
+.result-output td {
+  padding: 3px 10px 3px 0;
+}
+.back-button {
+  color: #1a1a1a;
+}
